@@ -11,10 +11,10 @@ void program_body() {
     EventLoop loop;
     vector<UDPSocket> sockets;
     vector<optional<Address>> peers;
-    sockets.reserve(66000);
-    peers.reserve(66000);
+    sockets.reserve(2);
+    peers.reserve(2);
 
-    for (uint16_t lower_port = 1024; lower_port <= 64000; lower_port += 2) {
+    for (uint16_t lower_port = 3000; lower_port <= 3000; lower_port += 2) {
         sockets.emplace_back();
         sockets.emplace_back();
         peers.emplace_back();
@@ -24,8 +24,8 @@ void program_body() {
         optional<Address> &x_peer = peers.at(peers.size() - 2);
         optional<Address> &y_peer = peers.at(peers.size() - 1);
 
-        x.bind(Address{"0", lower_port});
-        y.bind(Address{"0", uint16_t(lower_port + 1)});
+        x.bind(Address{"127.0.0.1", lower_port});
+        y.bind(Address{"127.0.0.1", uint16_t(lower_port + 1)});
 
         loop.add_rule(x, Direction::In, [&] {
             auto rec = x.recv();
@@ -52,7 +52,7 @@ void program_body() {
         });
     }
 
-    cerr << "Starting event loop...\n";
+    cerr << "Local relay ready: UDP 127.0.0.1:3000 <-> 127.0.0.1:3001. Starting event loop...\n";
 
     while (EventLoop::Result::Exit != loop.wait_next_event(-1)) {
     }
